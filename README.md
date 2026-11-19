@@ -89,4 +89,6 @@ lazygit.log_file(opts?)
 
 ## Development
 
+Run `:checkhealth lazygit` in Neovim to inspect runtime requirements. `make health` exercises the same provider headlessly.
+
 Run `make check` from the repository root. This runs formatting checks, Selene, and the headless regression suite. The guarded `plugin/lazygit.lua` entrypoint only applies defaults; integration logic stays under `lua/lazygit/`. Keep `setup()` safe when a plugin manager calls it again with user options.
