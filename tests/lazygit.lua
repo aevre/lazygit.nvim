@@ -36,7 +36,11 @@ local ok, err = pcall(function()
 	assert(vim.deep_equal(calls[3].cmd, { "lazygit", "-f", file }))
 	assert(calls[3].opts.cwd == vim.fn.fnamemodify(file, ":h"))
 
-	local values = vim.tbl_deep_extend("force", { gui = { theme = {} } }, { gui = { nerdFontsVersion = "3" } })
+	local values = vim.tbl_deep_extend(
+		"force",
+		{ gui = { theme = {} } },
+		{ gui = { nerdFontsVersion = "3" } }
+	)
 	assert(values.gui.theme ~= nil)
 end)
 

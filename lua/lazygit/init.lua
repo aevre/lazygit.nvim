@@ -52,6 +52,7 @@ function M.open(opts)
 		end
 		env.setup(resolved)
 	end
+
 	return require("terminal").open(cmd, resolved)
 end
 
@@ -70,6 +71,7 @@ function M.log_file(opts)
 	local resolved = vim.deepcopy(opts or {})
 	resolved.args = vim.list_extend(resolved.args or {}, { "-f", file })
 	resolved.cwd = vim.fn.fnamemodify(file, ":h")
+
 	return M.open(resolved)
 end
 
