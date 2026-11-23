@@ -30,8 +30,12 @@ local config = {}
 ---@param opts? lazygit.Config
 ---@return lazygit.Config
 function M.resolve(opts)
-	local resolved =
-		vim.tbl_deep_extend("force", vim.deepcopy(defaults), vim.deepcopy(config), vim.deepcopy(opts or {}))
+	local resolved = vim.tbl_deep_extend(
+		"force",
+		vim.deepcopy(defaults),
+		vim.deepcopy(config),
+		vim.deepcopy(opts or {})
+	)
 	---@cast resolved lazygit.Config
 	return resolved
 end
