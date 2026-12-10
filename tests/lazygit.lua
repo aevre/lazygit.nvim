@@ -14,6 +14,7 @@ end
 local lazygit = require("lazygit")
 local theme = require("lazygit.theme")
 local cache = vim.fn.tempname()
+local old_config_file = vim.env.LG_CONFIG_FILE
 
 local ok, err = pcall(function()
 	local color = theme.resolve_color({ fg = "ErrorMsg", bold = true })
@@ -36,6 +37,38 @@ local ok, err = pcall(function()
 	assert(vim.deep_equal(calls[3].cmd, { "lazygit", "-f", file }))
 	assert(calls[3].opts.cwd == vim.fn.fnamemodify(file, ":h"))
 
+	vim.cmd.enew()
+	local notified
+	local original_notify = vim.notify
+	vim.notify = function(message, level)
+		notified = { message, level }
+	end
+	assert(lazygit.log_file({ configure = false }) == nil)
+	vim.notify = original_notify
+	assert(#calls == 3)
+	assert(notified[2] == vim.log.levels.WARN)
+
+	vim.env.LG_CONFIG_FILE = nil
+	lazygit.open({ configure = true, theme_path = theme_path })
+	assert(vim.uv.fs_stat(theme_path))
+	assert(vim.env.LG_CONFIG_FILE:find(theme_path, 1, true))
+	local next_path = cache .. "-next.yml"
+	lazygit.open({
+		configure = true,
+		theme_path = next_path,
+		config = { gui = { nerdFontsVersion = "2" } },
+	})
+	assert(vim.uv.fs_stat(next_path))
+	assert(vim.env.LG_CONFIG_FILE:find(next_path, 1, true))
+	assert(not vim.env.LG_CONFIG_FILE:find(theme_path, 1, true))
+	assert(table.concat(vim.fn.readfile(next_path), "\n"):find('nerdFontsVersion: "2"', 1, true))
+	lazygit.open({
+		configure = true,
+		theme_path = next_path,
+		config = { gui = { nerdFontsVersion = "3" } },
+	})
+	assert(table.concat(vim.fn.readfile(next_path), "\n"):find('nerdFontsVersion: "3"', 1, true))
+
 	local values = vim.tbl_deep_extend(
 		"force",
 		{ gui = { theme = {} } },
@@ -45,5 +78,6 @@ local ok, err = pcall(function()
 end)
 
 terminal.open = original_open
+vim.env.LG_CONFIG_FILE = old_config_file
 assert(ok, err)
 vim.cmd("qa!")

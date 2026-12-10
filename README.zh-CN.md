@@ -6,7 +6,7 @@
 
 ## 环境要求
 
-- Neovim 0.10 或更新版本。
+- Neovim 0.13 或更新版本。
 - 已安装 [LazyGit](https://github.com/jesseduffield/lazygit)，并且命令位于 `$PATH` 中。
 - [terminal.nvim](https://github.com/aevre/terminal.nvim)，它会提供 [win.nvim](https://github.com/aevre/win.nvim)。
 
