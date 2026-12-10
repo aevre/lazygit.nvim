@@ -6,7 +6,7 @@ A standalone LazyGit integration for Neovim, built on [terminal.nvim](https://gi
 
 ## Requirements
 
-- Neovim 0.10 or newer.
+- Neovim 0.13 or newer.
 - [LazyGit](https://github.com/jesseduffield/lazygit) installed and available in `$PATH`.
 - [terminal.nvim](https://github.com/aevre/terminal.nvim), which provides [win.nvim](https://github.com/aevre/win.nvim).
 
