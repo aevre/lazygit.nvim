@@ -1,4 +1,4 @@
-LUA_FILES := $(shell find lua plugin -name '*.lua')
+LUA_FILES := $(shell find lua plugin test -name '*.lua')
 TEST_FILES := $(wildcard tests/*.lua)
 NVIM_BIN ?= nvim
 
@@ -13,10 +13,12 @@ fmt-check:
 lint:
 	selene $(LUA_FILES)
 
-test:
+test-legacy:
 	$(NVIM_BIN) --clean --headless -u NONE --cmd 'set rtp^=.' -l tests/lazygit.lua
 
 health:
 	$(NVIM_BIN) --clean --headless -u NONE --cmd 'set rtp^=.,../terminal.nvim,../win.nvim' -c 'checkhealth lazygit' -c 'lua vim.wait(1000); assert(table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n"):find("lazygit.nvim", 1, true))' -c 'qa!'
 
 check: fmt-check lint test health
+
+include ../plugin_test.mk

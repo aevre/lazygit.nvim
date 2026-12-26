@@ -80,4 +80,3 @@ end)
 terminal.open = original_open
 vim.env.LG_CONFIG_FILE = old_config_file
 assert(ok, err)
-vim.cmd("qa!")
